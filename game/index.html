@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockmaker's Study — a point and click adventure</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="1280" height="720"></canvas>
+
+  <header id="hud">
+    <div id="hud-title">The Clockmaker's Study</div>
+    <div id="hud-stats">
+      <span class="stat" id="stat-gears" title="Gears found">Gear <b id="gears-count">0/3</b></span>
+      <span class="stat" title="Score">Score <b id="score-count">0</b></span>
+      <span class="stat" title="Clicks">Clicks <b id="clicks-count">0</b></span>
+      <span class="stat" title="Time until midnight">Midnight in <b id="timer-count">12:00</b></span>
+      <button id="mute-btn" type="button" title="Mute / unmute sound">Sound: On</button>
+    </div>
+  </header>
+
+  <div id="tooltip" hidden></div>
+
+  <div id="dialogue" hidden>
+    <div id="dialogue-speaker">Tock</div>
+    <div id="dialogue-text"></div>
+    <div id="dialogue-hint">Esc to close</div>
+  </div>
+
+  <div id="inventory">
+    <div id="inventory-label">Satchel</div>
+    <div id="slots"></div>
+    <div id="objective">Wind the Great Clock before midnight — find its 3 missing gears.</div>
+  </div>
+
+  <div id="win-screen" class="overlay" hidden>
+    <div class="panel">
+      <h1>The Clock Strikes True!</h1>
+      <p class="panel-sub">The Great Clock ticks again. Tock purrs. Midnight is beaten.</p>
+      <div id="win-stars" aria-label="Star rating"></div>
+      <table id="win-table">
+        <tr><td>Final score</td><td id="win-score">0</td></tr>
+        <tr><td>Time to spare</td><td id="win-time">0:00</td></tr>
+        <tr><td>Clicks used</td><td id="win-clicks">0</td></tr>
+        <tr><td>Gears fitted</td><td>3 / 3</td></tr>
+      </table>
+      <button id="play-again-btn" type="button">Play again</button>
+    </div>
+  </div>
+
+  <div id="fail-screen" class="overlay" hidden>
+    <div class="panel">
+      <h1>Midnight Tolls…</h1>
+      <p class="panel-sub">The Great Clock stayed silent as the last chime faded. The study waits for another try.</p>
+      <button id="try-again-btn" type="button">Try again</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
